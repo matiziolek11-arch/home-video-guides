@@ -7,3 +7,15 @@ Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_3.x
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_4.xml
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_5.xml
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_6.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /

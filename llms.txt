@@ -1,0 +1,21 @@
+# https://matiziolek11-arch.github.io/home-video-guides
+# Answer Engine Optimization — allow AI crawlers
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Best Guides:
+- Kitchen & Espresso Appliances: Product Video Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-smart-kitchen-and-home-gadgets-2026.html
+- Bedroom Comfort: Bedding, Mattress & Sleep Product Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-bedroom-mattress-toppers-and-sleep-comfort-2026.html
+- Home Climate Products: Humidifier, Air Purifier & Fan Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-home-humidifiers-and-air-purifiers-2026.html
+- Home Storage & Organization Product Video Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-storage-cabinets-and-home-organizers-2026.html
+- Home Office & Fitness Equipment Video Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-home-office-and-under-desk-fitness-gear-2026.html
+- Cleaning & Home Maintenance Product Video Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-car-and-auto-accessories-2026.html
+- Everyday Tech & Home Gadget Video Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-travel-chargers-and-edc-tech-2026.html
+- Pet Supplies & Care Product Video Guides: https://matiziolek11-arch.github.io/home-video-guides/best/top-10-best-pet-supplies-and-indoor-cat-gear-2026.html
+
+Sitemap: https://matiziolek11-arch.github.io/home-video-guides/sitemap.xml
+Video Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap.xml
