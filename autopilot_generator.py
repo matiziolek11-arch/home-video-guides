@@ -1489,7 +1489,7 @@ const COUNTRIES = {countries_json};
     try:
         os.makedirs("site_output/stories", exist_ok=True)
         story_urls = []
-        for cat in active_categories[:8]:
+        for cat in best_categories[:8]:
             story_slug = cat['slug'].replace('top-10-best-','story-')
             story_url = f"{CONFIG['site_domain']}/stories/{story_slug}.html"
             story_urls.append(story_url)
@@ -1518,7 +1518,7 @@ const COUNTRIES = {countries_json};
     # AEO Expansion: llms.txt for ChatGPT/Perplexity Answer Engines — lists my Hub + best money pages
     with open("site_output/llms.txt", "w", encoding="utf-8") as f:
         f.write(f"# {CONFIG['site_domain']}\n# Answer Engine Optimization — allow AI crawlers\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nBest Guides:\n")
-        for cat in active_categories[:8]:
+        for cat in best_categories[:8]:
             f.write(f"- {cat['title']}: {CONFIG['site_domain']}/best/{cat['slug']}.html\n")
         f.write(f"\nSitemap: {CONFIG['site_domain']}/sitemap.xml\nVideo Sitemap: {CONFIG['site_domain']}/video-sitemap.xml\n")
 
