@@ -698,7 +698,7 @@ def build_top10_category_roundups(enriched_videos):
         matched = [
             v for v in enriched_videos
             if any(re.search(r"\b" + re.escape(k.lower()) + r"\b", re.sub(r"[^a-z0-9]+", " ", v["title"].lower())) for k in cat["keywords"])
-        ][:10]
+        ][:50]
         if not matched:
             continue
 
@@ -1478,6 +1478,27 @@ const COUNTRIES = {countries_json};
                     "author_url": c_url,
                     "content": json.dumps(nodes),
                 }, timeout=6)
+    except Exception:
+        pass
+
+    # === Expansion #2: Google Web Stories Autopilot (Discover) — 8 stories from 8 best categories ===
+    try:
+        os.makedirs("site_output/stories", exist_ok=True)
+        story_urls = []
+        for cat in active_categories[:8]:
+            story_slug = cat['slug'].replace('top-10-best-','story-')
+            story_url = f"{CONFIG['site_domain']}/stories/{story_slug}.html"
+            story_urls.append(story_url)
+            sitemap_urls.append(f"  <url><loc>{story_url}</loc></url>")
+            cat_videos = [v for v in enriched_videos if any(k in v['title'].lower() for k in cat['keywords'])][:5]
+            if not cat_videos:
+                continue
+            slides_html = ""
+            for idx, sv in enumerate(cat_videos):
+                slides_html += f'<amp-story-page id="page{idx}"><amp-story-grid-layer template="fill"><amp-img src="https://i.ytimg.com/vi/{sv["video_id"]}/hqdefault.jpg" width="720" height="1280" layout="responsive"></amp-img></amp-story-grid-layer><amp-story-grid-layer template="vertical"><h1 style="background:rgba(0,0,0,0.6);color:white;padding:12px;margin-top:200px;">{xml_esc(sv["title"][:70])}</h1><a href="{CONFIG["site_domain"]}/videos/{sv["slug"]}.html" style="background:#8b5cf6;color:white;padding:10px 14px;border-radius:8px;text-decoration:none;">Watch + Deals →</a></amp-story-grid-layer></amp-story-page>\n'
+            story_html = f'''<!doctype html><html amp lang="en"><head><meta charset="utf-8"><script async src="https://cdn.ampproject.org/amp-story-v1.js"></script><script async src="https://cdn.ampproject.org/v0.js"></script><meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1"><link rel="canonical" href="{story_url}"><title>{xml_esc(cat["title"])} — Web Story</title><style amp-boilerplate>body{{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}}</style></head><body><amp-story standalone title="{xml_esc(cat["title"])}" publisher="Global Tech Reviews" poster-portrait-src="https://i.ytimg.com/vi/{cat_videos[0]["video_id"]}/hqdefault.jpg">{slides_html}<amp-story-page id="last"><amp-story-grid-layer template="vertical"><h2>See all {cat["title"]}</h2><a href="{CONFIG["site_domain"]}/best/{cat["slug"]}.html">Open Guide →</a></amp-story-grid-layer></amp-story-page></amp-story></body></html>'''
+            with open(f"site_output/stories/{story_slug}.html", "w", encoding="utf-8") as sf:
+                sf.write(story_html)
     except Exception:
         pass
 
