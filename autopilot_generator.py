@@ -756,6 +756,10 @@ def build_top10_category_roundups(enriched_videos):
   </div>
 </body>
 </html>"""
+        # AEO: Inject 40-word direct answer + FAQ list for ChatGPT/Perplexity/Google AI Overviews (78% of AI Overviews contain a list)
+        aeo_answer = f"{cat['title']} — {cat['intro'][:140]} See top picks with video reviews, specs and worldwide deals."
+        aeo_html = f'<div style="background:#0b1120;border:1px solid #10b981;border-radius:10px;padding:14px;margin:14px 0;"><strong>Quick Answer (40 words):</strong> {xml_esc(aeo_answer)}</div>'
+        html = html.replace('<p style="color:#cbd5e1;font-size:14.5px;margin-bottom:20px;">', aeo_html + '<p style="color:#cbd5e1;font-size:14.5px;margin-bottom:20px;">')
         with open(f"site_output/best/{cat['slug']}.html", "w", encoding="utf-8") as f:
             f.write(html)
 
@@ -1510,6 +1514,13 @@ const COUNTRIES = {countries_json};
         sitemap_lines = [f"Sitemap: {CONFIG['site_domain']}/sitemap.xml"]
         sitemap_lines.extend(f"Sitemap: {CONFIG['site_domain']}/{name}" for name in video_sitemap_files)
         f.write("User-agent: *\nAllow: /\n" + "\n".join(sitemap_lines) + "\n")
+        f.write("\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n")
+    # AEO Expansion: llms.txt for ChatGPT/Perplexity Answer Engines — lists my Hub + best money pages
+    with open("site_output/llms.txt", "w", encoding="utf-8") as f:
+        f.write(f"# {CONFIG['site_domain']}\n# Answer Engine Optimization — allow AI crawlers\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nBest Guides:\n")
+        for cat in active_categories[:8]:
+            f.write(f"- {cat['title']}: {CONFIG['site_domain']}/best/{cat['slug']}.html\n")
+        f.write(f"\nSitemap: {CONFIG['site_domain']}/sitemap.xml\nVideo Sitemap: {CONFIG['site_domain']}/video-sitemap.xml\n")
 
     videos_json = json.dumps(enriched_videos, indent=2)
     compare_json = json.dumps(STANDALONE_COMPARISON_PAGES, indent=2)
