@@ -8,6 +8,7 @@ Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_4.x
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_5.xml
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_6.xml
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_7.xml
+Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_8.xml
 
 User-agent: GPTBot
 Allow: /
