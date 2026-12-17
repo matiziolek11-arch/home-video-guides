@@ -13,6 +13,7 @@ Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_9.x
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_10.xml
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_11.xml
 Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_12.xml
+Sitemap: https://matiziolek11-arch.github.io/home-video-guides/video-sitemap_13.xml
 
 User-agent: GPTBot
 Allow: /
