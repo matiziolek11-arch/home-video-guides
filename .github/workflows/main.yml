@@ -2,8 +2,7 @@ name: Hub Auto Publisher (scheduled + manual)
 
 on:
   schedule:
-    # Restore the original autopilot cadence: one rebuild every four hours (UTC).
-    - cron: '0 */4 * * *'
+    - cron: '0 */4 * * *'  # every 4h UTC = 6x/day — covers Pinterest 90/day + 250 vs pages/day + 15 syndication/day
   workflow_dispatch:
 
 permissions:
@@ -30,24 +29,63 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install requests yt-dlp
+        run: pip install requests yt-dlp pillow
 
       - name: Scan new videos and back catalog (up to 10,000 per channel)
         run: python scan_all_channels.py
 
-      - name: Build Hub pages, feeds, and sitemaps
-        run: python autopilot_generator.py
+      - name: Build Hub pages, feeds, and sitemaps (v10 AEO + 8 stories)
+        run: python hub_traffic_upgrade/autopilot_generator.py
 
-      - name: Save updated library and generator state
+      - name: Build 250 vs long-tail pages (Comparison Empire → 10k target)
+        run: python hub_traffic_upgrade/comparison_empire.py
+
+      - name: Build 4 ORIGINAL methods — Gap Sniper + Time Crystal + Atomizer + Echo (AUTHOR US)
+        run: |
+          python hub_traffic_upgrade/gap_sniper_10.py || echo "gap_sniper skip"
+          python hub_traffic_upgrade/time_crystal_2027.py || echo "time_crystal skip"
+          python hub_traffic_upgrade/video_atomizer_10.py || echo "atomizer skip"
+          python hub_traffic_upgrade/persona_echo_10.py || echo "echo skip"
+          python hub_traffic_upgrade/living_lastmod_mini.py || echo "lastmod skip"
+
+      - name: Syndication 15/day DA backlinks (Telegraph 10 + dev.to 5)
+        env:
+          DEVTO_TOKEN: ${{ secrets.DEVTO_TOKEN }}
+          DEV_TO_TOKEN: ${{ secrets.DEVTO_TOKEN }}
+        run: python hub_traffic_upgrade/syndication_autopilot.py
+
+      - name: Blogger autopilot 5/day FREE Google (blogger.com)
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
+        run: python hub_traffic_upgrade/blogger_autopilot.py || echo "Blogger skipped — add BLOGGER_BLOG_ID secrets to enable"
+
+      - name: Mastodon autopilot 5/day FREE fediverse
+        env:
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+        run: python hub_traffic_upgrade/mastodon_autopilot.py || echo "Mastodon skipped — add MASTODON_INSTANCE secrets to enable"
+
+      - name: WordPress autopilot — cross-post 5 newest Hub pages
+        env:
+          WORDPRESS_URL: ${{ secrets.WORDPRESS_URL }}
+          WORDPRESS_USERNAME: ${{ secrets.WORDPRESS_USERNAME }}
+          WORDPRESS_APP_PASSWORD: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: python hub_traffic_upgrade/wordpress_syndication.py || echo "WordPress syndication skipped — add WORDPRESS_URL secrets to enable"
+
+      - name: Save updated library + empire + syndication + original methods state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add videos_library.json drip_state.json
+          git add videos_library.json drip_state.json hub_traffic_upgrade/vs_state.json hub_traffic_upgrade/syndication_state.json hub_traffic_upgrade/telegraph_token.json hub_traffic_upgrade/atomizer_10_state.json hub_traffic_upgrade/echo_10_state.json hub_traffic_upgrade/gap_sniper_10_state.json hub_traffic_upgrade/time_crystal_10_state.json hub_traffic_upgrade/living_lastmod_state.json chat_archive/TIMER_LOG.md 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Scheduled Hub autopilot refresh [skip ci]"
+            git commit -m "Scheduled Hub autopilot refresh + 250 vs + 15 syndication + 4 ORIGINAL methods [skip ci]"
             git push origin HEAD:main
           else
-            echo "No library or generator-state changes to commit."
+            echo "No state changes to commit."
           fi
 
       - name: Deploy Hub site to GitHub Pages
