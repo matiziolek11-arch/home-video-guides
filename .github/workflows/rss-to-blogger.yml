@@ -1,0 +1,51 @@
+name: RSS → Blogger 3x RAMP 10→50/day (anti-spam)
+# 10/day → +10/month → 50/day cap per blog (120→150 total) — looks natural to Google
+# Uses https://github.com/VidhyaSanjeevi/rss-to-blogger — free GitHub-hosted
+on:
+  schedule:
+    - cron: '15 */4 * * *'   # 6x/day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rss-to-blogger:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - blog_id_secret: BLOGGER_ID_1
+            feed: 'https://matiziolek11-arch.github.io/home-video-guides/feed_blog_ch1.xml'
+          - blog_id_secret: BLOGGER_ID_2
+            feed: 'https://matiziolek11-arch.github.io/home-video-guides/feed_blog_ch2.xml'
+          - blog_id_secret: BLOGGER_ID_3
+            feed: 'https://matiziolek11-arch.github.io/home-video-guides/feed_blog_ch3.xml'
+    steps:
+      - name: Calculate ramp 10→50/day
+        id: ramp
+        run: |
+          START="2026-12-23"
+          START_EPOCH=$(date -d "$START" +%s)
+          NOW_EPOCH=$(date +%s)
+          DAYS=$(( (NOW_EPOCH - START_EPOCH) / 86400 ))
+          if [ $DAYS -lt 0 ]; then DAYS=0; fi
+          MONTHS=$(( DAYS / 30 ))
+          DAILY=$(( 10 + MONTHS * 10 ))
+          if [ $DAILY -gt 50 ]; then DAILY=50; fi
+          # 6 runs/day → posts per run = ceil(DAILY/6)
+          PER_RUN=$(( (DAILY + 5) / 6 ))
+          echo "Ramp: day $DAYS = month $MONTHS → $DAILY/day → $PER_RUN/run"
+          echo "daily=$DAILY" >> $GITHUB_OUTPUT
+          echo "per_run=$PER_RUN" >> $GITHUB_OUTPUT
+
+      - name: RSS → Blogger ${{ matrix.blog_id_secret }} (${{ steps.ramp.outputs.daily }}/day)
+        uses: VidhyaSanjeevi/rss-to-blogger@main
+        with:
+          GOOGLE_CREDENTIALS_Json: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          BloggerId: ${{ secrets[matrix.blog_id_secret] }}
+          RSSFeedUrl: ${{ matrix.feed }}
+          FeedArticleStartCount: '1'
+          FeedArticleEndCount: ${{ steps.ramp.outputs.per_run }}
+          Labels: 'review,home,gadget,video,ziolek-20'
+          ApiKey: ${{ secrets.GOOGLE_API_KEY }}
