@@ -48,6 +48,11 @@ jobs:
           python hub_traffic_upgrade/persona_echo_10.py || echo "echo skip"
           python hub_traffic_upgrade/living_lastmod_mini.py || echo "lastmod skip"
 
+      - name: CITY EMPIRE 100 + Translation Empire 800 (1st-world 10 StoreIDs)
+        run: |
+          python hub_traffic_upgrade/local_pack_100.py || echo "local pack skip"
+          python hub_traffic_upgrade/translation_empire_full.py || echo "translation skip"
+
       - name: Syndication 15/day DA backlinks (Telegraph 10 + dev.to 5)
         env:
           DEVTO_TOKEN: ${{ secrets.DEVTO_TOKEN }}
