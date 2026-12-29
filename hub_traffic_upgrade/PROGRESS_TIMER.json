@@ -1,0 +1,59 @@
+{
+  "project": "home-video-guides Hub Traffic Arbitrage — v12 LIVE",
+  "owner": "matiziolek11-arch / Szczecin PL (Europe/Warsaw CET UTC+1)",
+  "timer_start_utc": "2026-11-29T14:16:53Z",
+  "now_utc": "2026-12-01T04:29:00Z",
+  "now_local": "2026-12-01 05:29 CET Szczecin",
+  "chat_status": "OPEN — PC on, background work active, 7h saves enabled via .github/workflows/chat-archive.yml (0 */7 * * *)",
+  "drip_state": {"day_number": 21, "total_videos_published": 983, "last_updated": "2026-11-29 05:57 UTC", "next_build": "0 */4 * * *"},
+  "pinterest": {
+    "boards_live": 1,
+    "board1": "Home Video Guides | Product Video Reviews & Best Deals — 120/day via feed_backcatalog_vault.xml — warming 7-14d",
+    "board2_planned": "Kitchen & Espresso Gadgets | Video Reviews — 36/day via feed_channel_1.xml (next)",
+    "total_after_2boards": "156/day (still < 200/day ban)"
+  },
+  "traffic_arbitrage": {
+    "cheap_traffic_sources": [
+      "Pinterest vault 120/day (free) → best/*.html money pages",
+      "Telegraph 10/day DA92 live — 10 URLs posted 2026-12-01 (see syndication_state.json)",
+      "dev.to 5/day DA90 pending DEVTO_TOKEN — add at dev.to/settings/extensions → GitHub Secret DEVTO_TOKEN",
+      "Flipboard/Mix auto-pull feed.json + feed_vs_auto.xml (free)",
+      "Comparison Empire 250/day long-tail vs pages → 250/10000 today, 40 days to 10k — each ranks for buyer keyword + images"
+    ],
+    "expensive_payout_on_hub": [
+      "instant-gaming Steam -90% (gamer-a3e0a28) — 3x Amazon EPC",
+      "pCloud lifetime 65% off — 2x eBay EPC",
+      "eBay 5339136480 + Amazon ziolek-20 on every video/compare page"
+    ],
+    "arbitrage_math": "Free clicks → Hub avg $0.08 EPC × 1000 clicks = $80 — no ad spend, 100% margin"
+  },
+  "today_builds": {
+    "compare_auto": "250 pages in site_output/compare-auto/ — sitemap 185K (was 127K)",
+    "telegraph_urls": [
+      "https://telegra.ph/GreenPan-Nonstick-Swift-Cookware-Set-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/Mirror-Alarm-Clock-Alarm-Clock-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/Santevia-MINA-Alkaline-Water-Filter-Pitcher--9-Cup-at-Water-Filter-System-That-Adds-Minerals--Product-Video-Overview-12-01",
+      "https://telegra.ph/DJI-Osmo-Action-5-Pro-Standard-Combo-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/Cuisinart-ClickSmart-Ceramic-Pots-and-Pans-Set-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/Desk-Digital-Clock-Sound-Control-Backlight-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/Pentair-Everpure-EF-3000-Quick-Change-Filter-Cartridge--Product-Video-Overview-12-01",
+      "https://telegra.ph/GoPro-HERO12-Black-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/JEETEE-Pots-and-Pans-Set-Non-Stick-Review--Product-Video-Overview-12-01",
+      "https://telegra.ph/Small-Round-Egg-Alarm-Clock-Wood-Review--Product-Video-Overview-12-01"
+    ],
+    "sitemap": "site_output/sitemap.xml patched +250, feed_vs_auto.xml new"
+  },
+  "workflows": {
+    "main.yml": "0 */4 * * * → scan → hub build → empire 250 → syndication 15 → save state → deploy gh-pages",
+    "deploy.yml": "DISABLED (merged into main.yml to avoid duplicate runs)",
+    "chat-archive.yml": "0 */7 * * * → timer tick to Drive/repo"
+  },
+  "next_milestones": [
+    {"date": "2026-12-01 12:00 CET", "task": "You: paste dev.to API key if you want +5/day (optional) — else Telegraph 10/day keeps running"},
+    {"date": "2026-12-02", "task": "Check Business Hub impressions — 1st board should pass 100/day after warmup"},
+    {"date": "2026-12-03", "task": "Search Console → Sitemaps → submit sitemap.xml (now 185K with 250 vs pages)"},
+    {"date": "2026-12-06", "task": "7-day timer review — Day 28, ~ 2500 vs pages done, check pCloud/Instant Gaming EPC"},
+    {"date": "2026-12-20", "task": "~5000 vs pages — long-tail traffic starts compounding"}
+  ],
+  "files_to_push": ["hub_traffic_upgrade/syndication_autopilot.py","hub_traffic_upgrade/comparison_empire.py","hub_traffic_upgrade/vs_state.json","hub_traffic_upgrade/syndication_state.json","hub_traffic_upgrade/telegraph_token.json",".github/workflows/main.yml",".github/workflows/deploy.yml",".github/workflows/chat-archive.yml","site_output/compare-auto/*.html"]
+}

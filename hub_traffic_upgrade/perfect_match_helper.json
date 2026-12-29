@@ -1,0 +1,5 @@
+{
+  "note": "Use Hub local file to extract exact vid/amazon for each future post \u2014 1:1 matching",
+  "hub_base": "https://global-tech-reviews.github.io/deals-hub/",
+  "example": "Read SITE_OUTPUT html and parse youtube embed + amazon tag=ziolek-20"
+}
