@@ -53,6 +53,18 @@ jobs:
           python hub_traffic_upgrade/local_pack_100.py || echo "local pack skip"
           python hub_traffic_upgrade/translation_empire_full.py || echo "translation skip"
 
+      - name: 6x ORIGINAL Empire — Trend Sniper + Lens + AR + Podcast + Chrome Ghost + Time Crystal 2027
+        run: |
+          python hub_traffic_upgrade/trend_sniper_full.py || echo "trend sniper skip"
+          python hub_traffic_upgrade/lens_visual_full.py || echo "lens skip"
+          python hub_traffic_upgrade/ar_room_fit_full.py || echo "ar skip"
+          python hub_traffic_upgrade/podcast_full.py || echo "podcast skip"
+          python hub_traffic_upgrade/chrome_ghost_full.py || echo "chrome ghost skip"
+          python hub_traffic_upgrade/time_crystal_2027.py || echo "time crystal skip"
+
+      - name: MEGA 20 Ideas — Empty Search + Collections + Shelves + Shortlist + Creator Card + Feeds + Alerts (One-Paste)
+        run: python hub_traffic_upgrade/mega_all_empires.py || echo "mega skip"
+
       - name: Syndication 15/day DA backlinks (Telegraph 10 + dev.to 5)
         env:
           DEVTO_TOKEN: ${{ secrets.DEVTO_TOKEN }}
